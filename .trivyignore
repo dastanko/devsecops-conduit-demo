@@ -1,0 +1,13 @@
+# Known holes we decided to live with for now.
+# Every entry: what it is, why it does not hurt us, who decided, until when.
+# After the date the finding counts again and the check turns red.
+
+# starlette 0.50.0, HIGH: only StaticFiles on Windows.
+# The API serves no files and runs on Linux.
+# The fix (starlette 1.1.0) needs a newer FastAPI. Decided by dastanko, 2026-12-04.
+CVE-2026-48818 exp:2027-01-15
+
+# starlette 0.50.0, HIGH: only request.form() with urlencoded bodies.
+# The API reads JSON and never parses forms.
+# The fix (starlette 1.3.1) needs a newer FastAPI. Decided by dastanko, 2026-12-04.
+CVE-2026-54283 exp:2027-01-15
